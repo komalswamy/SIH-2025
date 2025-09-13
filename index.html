@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Data Wiping - IT Asset Recycling</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-shield-alt header-icon"></i>
+                <h1 class="header-title">Secure Data Wiping for Trustworthy IT Asset Recycling</h1>
+                <div class="demo-badge">
+                    <i class="fas fa-info-circle"></i>
+                    DEMO VERSION
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- OS Detection Section -->
+            <section class="os-detection card">
+                <h2 class="section-title">
+                    <i class="fas fa-desktop"></i>
+                    System Detection
+                </h2>
+                <div class="os-info">
+                    <div class="os-icon-container">
+                        <i id="osIcon" class="fas fa-question-circle os-icon"></i>
+                    </div>
+                    <div class="os-details">
+                        <h3 id="osName">Detecting Operating System...</h3>
+                        <p id="osDescription">Please wait while we identify your system</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security Standards Section -->
+            <section class="security-standards card">
+                <h2 class="section-title">
+                    <i class="fas fa-certificate"></i>
+                    Security Compliance Standards
+                </h2>
+                <div class="standards-grid">
+                    <div class="standard-item">
+                        <h4>NIST SP 800-88</h4>
+                        <p>Federal standard for media sanitization</p>
+                        <span class="badge">1 Pass</span>
+                    </div>
+                    <div class="standard-item">
+                        <h4>DoD 5220.22-M</h4>
+                        <p>Department of Defense erasure standard</p>
+                        <span class="badge">3-7 Passes</span>
+                    </div>
+                    <div class="standard-item">
+                        <h4>Gutmann Method</h4>
+                        <p>Maximum security 35-pass overwrite</p>
+                        <span class="badge">35 Passes</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Action Section -->
+            <section class="action-section">
+                <div class="action-card card">
+                    <div class="warning-notice">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p><strong>WARNING:</strong> This action will permanently erase all data on detected storage devices.</p>
+                    </div>
+                    
+                    <button id="wipeButton" class="btn btn-wipe">
+                        <i class="fas fa-trash-alt"></i>
+                        Wipe and Clear All Data
+                    </button>
+                    
+                    <div class="supported-devices">
+                        <h4>Supported Devices:</h4>
+                        <div class="device-list">
+                            <span class="device-tag"><i class="fas fa-hdd"></i> HDDs</span>
+                            <span class="device-tag"><i class="fas fa-microchip"></i> SSDs</span>
+                            <span class="device-tag"><i class="fas fa-usb"></i> USB Drives</span>
+                            <span class="device-tag"><i class="fas fa-sd-card"></i> Memory Cards</span>
+                            <span class="device-tag"><i class="fas fa-mobile-alt"></i> Mobile Devices</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Confirm Data Wipe</h3>
+            </div>
+            <div class="modal-body">
+                <div class="warning-message">
+                    <p><strong>This action is irreversible!</strong></p>
+                    <p>All data on your storage devices will be permanently destroyed using military-grade wiping standards.</p>
+                    <p class="demo-notice"><strong>Note:</strong> This is a demonstration version. No actual data will be wiped.</p>
+                </div>
+                
+                <div class="confirmation-checkbox">
+                    <label>
+                        <input type="checkbox" id="confirmCheckbox">
+                        <span class="checkmark"></span>
+                        I understand this action is irreversible and all data will be permanently destroyed
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelButton" class="btn btn--outline">Cancel</button>
+                <button id="proceedButton" class="btn btn-danger" disabled>
+                    <i class="fas fa-trash-alt"></i>
+                    Proceed with Wipe
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Modal -->
+    <div id="progressModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content progress-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog fa-spin"></i> Secure Data Wiping in Progress</h3>
+            </div>
+            <div class="modal-body">
+                <div class="progress-info">
+                    <div class="current-stage">
+                        <h4 id="currentStage">Initializing...</h4>
+                        <p id="stageDescription">Preparing secure wipe process</p>
+                    </div>
+                    
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="progressPercent">0%</span>
+                            <span id="timeRemaining">Calculating...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="progress-stages">
+                    <div class="stage-item active" data-stage="0">
+                        <i class="fas fa-circle-notch"></i>
+                        <span>Initializing</span>
+                    </div>
+                    <div class="stage-item" data-stage="1">
+                        <i class="fas fa-search"></i>
+                        <span>Detecting Drives</span>
+                    </div>
+                    <div class="stage-item" data-stage="2">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Security Check</span>
+                    </div>
+                    <div class="stage-item" data-stage="3">
+                        <i class="fas fa-trash-alt"></i>
+                        <span>Data Overwriting</span>
+                    </div>
+                    <div class="stage-item" data-stage="4">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Verification</span>
+                    </div>
+                    <div class="stage-item" data-stage="5">
+                        <i class="fas fa-certificate"></i>
+                        <span>Certificate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Completion Modal -->
+    <div id="completionModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header success">
+                <h3><i class="fas fa-check-circle"></i> Data Wipe Completed Successfully</h3>
+            </div>
+            <div class="modal-body">
+                <div class="completion-info">
+                    <div class="completion-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-hdd"></i>
+                            <div>
+                                <h4>Devices Wiped</h4>
+                                <p id="deviceCount">2 Storage Devices</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Time Elapsed</h4>
+                                <p id="timeElapsed">29 seconds</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-certificate"></i>
+                            <div>
+                                <h4>Standard Used</h4>
+                                <p>DoD 5220.22-M</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="certificate-preview">
+                        <h4><i class="fas fa-file-alt"></i> Certificate of Destruction</h4>
+                        <p>A digital certificate has been generated confirming the secure erasure of all data.</p>
+                        <p class="certificate-id">Certificate ID: <code>CERT-2025-091320-XYZ789</code></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="downloadButton" class="btn btn--outline">
+                    <i class="fas fa-download"></i>
+                    Download Report
+                </button>
+                <button id="returnButton" class="btn btn--primary">
+                    <i class="fas fa-home"></i>
+                    Return to Main
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
